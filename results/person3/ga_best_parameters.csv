@@ -1,0 +1,2 @@
+Algorithm,Model,C,class_weight,Validation_Macro_F1,Objective,Execution_Time
+Genetic Algorithm,Logistic Regression,0.2213385471475908,balanced,0.9455072463768117,0.054492753623188284,7.828943699999968
