@@ -1,0 +1,47 @@
+{
+    "part": "Part 5 - XAI Retraining and Evaluation",
+    "xai": {
+        "method": "SHAP LinearExplainer",
+        "background_size": 100,
+        "background_random_state": 42,
+        "original_features": 47,
+        "classes_before_adaptation": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ],
+        "shap_features": 235
+    },
+    "classifier": {
+        "type": "LogisticRegression",
+        "solver": "lbfgs",
+        "max_iter": 3000,
+        "random_state": 42,
+        "baseline_C": 0.2213385471475908,
+        "optimized_C": 0.021020533405214623,
+        "optimized_class_weight": "balanced"
+    },
+    "genetic_algorithm": {
+        "population_size": 10,
+        "generations": 5,
+        "mutation_rate": 0.2,
+        "tournament_size": 3,
+        "random_state": 42,
+        "best_validation_macro_f1": 0.054492753623188284
+    },
+    "emerging_class_adaptation": {
+        "new_class": 6,
+        "update_records": 326,
+        "holdout_records": 141,
+        "updated_classes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ]
+    }
+}

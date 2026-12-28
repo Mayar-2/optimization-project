@@ -1,0 +1,20 @@
+{
+    "explainer": "shap.LinearExplainer",
+    "model": "LogisticRegression",
+    "background_size": 100,
+    "background_random_state": 42,
+    "feature_count": 47,
+    "class_labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "attribution_shape": [
+        47,
+        5
+    ],
+    "flattening_order": "class_then_feature",
+    "preprocessing": "Existing training-fitted preprocessor"
+}
