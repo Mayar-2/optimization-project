@@ -29,7 +29,7 @@
         "mutation_rate": 0.2,
         "tournament_size": 3,
         "random_state": 42,
-        "best_validation_macro_f1": 0.054492753623188284
+        "best_validation_macro_f1": 0.9455072463768117
     },
     "emerging_class_adaptation": {
         "new_class": 6,
