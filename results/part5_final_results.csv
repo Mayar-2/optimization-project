@@ -1,0 +1,10 @@
+Scenario,Model,Accuracy,Macro F1
+Historical Test,XAI Optimized,0.974619,0.976917
+Covariate Shift,XAI Optimized,0.769826,0.737242
+Label Shift,XAI Optimized,0.885709,0.814725
+Concept Drift,XAI Optimized,0.605303,0.602576
+Concept Drift 15%,XAI Optimized,0.734014,0.736642
+Concept Drift 45%,XAI Optimized,0.504752,0.506569
+Emerging Class - Before,5-Class XAI,0.687978,0.643884
+Emerging Class - After,6-Class XAI,0.620534,0.641716
+Class 6 Adaptation Holdout,6-Class XAI,1.0,1.0
