@@ -3,3 +3,5 @@ pandas>=1.5
 scikit-learn>=1.2
 matplotlib>=3.6
 joblib>=1.2
+shap
+ipython

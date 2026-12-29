@@ -1,0 +1,6 @@
+Model,Features,Classes,C,Class_Weight,Solver,Max_Iterations
+Original,47,5,deprecated,,auto,3000
+Optimized,47,5,0.2213385471475908,balanced,lbfgs,3000
+XAI Retrained,235,5,0.2213385471475908,balanced,lbfgs,3000
+XAI Optimized,235,5,0.021020533405214623,balanced,lbfgs,3000
+XAI Updated,235,6,0.021020533405214623,balanced,lbfgs,3000

@@ -14,3 +14,66 @@ python -m venv .venv
 Quick smoke run: use `--budget 20 --runs 1` instead (not final results). Default experiment uses 200 classifier fits per algorithm per seed, 3 seeds, plus one all-feature baseline. Runtime depends on hardware. All algorithms maximize macro-F1 minus 0.01 times selected fraction using the same fixed logistic regression and historical validation. GA retains elite without refitting; SA cools geometrically; BPSO uses sigmoid transfer. Winner is highest mean fitness, then best run of that algorithm. No final test scores are calculated. Report validation reuse as a limitation; Person 3 should evaluate untouched test only after tuning is complete.
 
 Outputs: results/person2/{runs.csv,masks.csv,comparison.csv,convergence.csv,convergence.png,selected_features.json}; data/selected/ contains selected columns and labels for each available split. Person 1 script is retained unchanged. Its scenario subsets overlap and are not independent; label resampling and covariate filtering do not prove pure shifts. Concept drift is simulated, not observed gas relabeling. Verify adaptation has records and all validation classes are represented. Review raw dataset license and attribution before committing data; do not commit private credentials. No real results are bundled.
+
+## Part 6: Final Model Comparison
+
+The final evaluation compares four Logistic Regression configurations:
+
+- Original: 47 selected sensor features before hyperparameter optimization.
+- Optimized: 47 selected features with GA-optimized hyperparameters.
+- XAI Retrained: 235 SHAP-based features.
+- XAI Optimized: 235 SHAP-based features with GA optimization.
+
+### Evaluation Scenarios
+
+- Historical Test
+- Covariate Shift
+- Label Shift
+- Concept Drift (15%, 30%, and 45%)
+- Emerging Class
+
+### Run the Final Evaluation
+
+From the project root:
+
+    python final_comparison/final_comparison.py
+
+### Final Results
+
+All final evaluation outputs are available in:
+
+    results/final_comparison/
+
+The directory contains:
+
+- model_comparison.csv
+- per_class_metrics.csv
+- hyperparameters.csv
+- computational_cost.csv
+- dataset_verification.csv
+- emerging_adaptation_comparison.csv
+- execution_metadata.json
+- accuracy_comparison.png
+- macro_f1_comparison.png
+- inference_cost.png
+- results_and_discussion.md
+
+### Key Findings
+
+The XAI Optimized model achieved the highest Macro F1-score across all six distribution-shift scenarios.
+
+GA feature selection reduced the original feature space from 128 to 47 features.
+
+Emerging-class adaptation increased Class 6 recall from 0% to 68.53%.
+
+SHAP-based representations improved robustness under distribution shifts but introduced additional computational overhead.
+
+### Part 5 Source Code
+
+The original XAI retraining implementation is available in:
+
+    part5_xai_retraining (1).py
+
+This implementation was exported from Google Colab and contains Colab-specific paths.
+
+The final comparison script uses repository-relative paths and evaluates the saved models directly.
