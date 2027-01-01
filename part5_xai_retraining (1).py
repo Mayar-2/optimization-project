@@ -13,7 +13,7 @@ import os
 import subprocess
 from pathlib import Path
 
-repo_path = Path("/content/optimization-project")
+repo_path = Path(__file__).resolve().parent
 
 if not repo_path.exists():
     subprocess.run(
@@ -1833,62 +1833,75 @@ print("Updated predicted classes:", np.unique(y_updated_pred))
 
 # Final Part 5 results summary
 
-final_results = pd.DataFrame([
-    {
-        "Scenario": "Historical Test",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.974619,
-        "Macro F1": 0.976917
-    },
-    {
-        "Scenario": "Covariate Shift",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.769826,
-        "Macro F1": 0.737242
-    },
-    {
-        "Scenario": "Label Shift",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.885709,
-        "Macro F1": 0.814725
-    },
-    {
-        "Scenario": "Concept Drift",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.605303,
-        "Macro F1": 0.602576
-    },
-    {
-        "Scenario": "Concept Drift 15%",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.734014,
-        "Macro F1": 0.736642
-    },
-    {
-        "Scenario": "Concept Drift 45%",
-        "Model": "XAI Optimized",
-        "Accuracy": 0.504752,
-        "Macro F1": 0.506569
-    },
-    {
-        "Scenario": "Emerging Class - Before",
-        "Model": "5-Class XAI",
-        "Accuracy": 0.687978,
-        "Macro F1": 0.643884
-    },
-    {
-        "Scenario": "Emerging Class - After",
-        "Model": "6-Class XAI",
-        "Accuracy": 0.620534,
-        "Macro F1": 0.641716
-    },
-    {
-        "Scenario": "Class 6 Adaptation Holdout",
-        "Model": "6-Class XAI",
-        "Accuracy": 1.000000,
-        "Macro F1": 1.000000
+
+# Final Part 5 results summary - calculated dynamically
+
+def calculate_metrics(y_true, y_pred):
+    return {
+        "Accuracy": accuracy_score(y_true, y_pred),
+        "Macro F1": f1_score(
+            y_true,
+            y_pred,
+            average="macro",
+            zero_division=0
+        )
     }
-])
+
+
+final_rows = []
+
+# Historical Test
+final_rows.append({
+    "Scenario": "Historical Test",
+    "Model": "XAI Optimized",
+    **calculate_metrics(y_xai_test, y_xai_test_pred)
+})
+
+# Covariate Shift
+final_rows.append({
+    "Scenario": "Covariate Shift",
+    "Model": "XAI Optimized",
+    **calculate_metrics(y_covariate, y_covariate_pred)
+})
+
+# Label Shift
+final_rows.append({
+    "Scenario": "Label Shift",
+    "Model": "XAI Optimized",
+    **calculate_metrics(y_label, y_label_pred)
+})
+
+# Concept Drift scenarios
+for _, row in concept_drift_results_df.iterrows():
+    final_rows.append({
+        "Scenario": row["Scenario"],
+        "Model": "XAI Optimized",
+        "Accuracy": row["Accuracy"],
+        "Macro F1": row["Macro F1"]
+    })
+
+# Emerging Class - Before Adaptation
+final_rows.append({
+    "Scenario": "Emerging Class - Before",
+    "Model": "5-Class XAI",
+    **calculate_metrics(y_emerging, y_old_pred)
+})
+
+# Emerging Class - After Adaptation
+final_rows.append({
+    "Scenario": "Emerging Class - After",
+    "Model": "6-Class XAI",
+    **calculate_metrics(y_emerging_updated, y_updated_pred)
+})
+
+# Class 6 Adaptation Holdout
+final_rows.append({
+    "Scenario": "Class 6 Adaptation Holdout",
+    "Model": "6-Class XAI",
+    **calculate_metrics(y_adapt_test, y_adapt_pred)
+})
+
+final_results = pd.DataFrame(final_rows)
 
 print("PART 5 - FINAL RESULTS")
 display(final_results.round(4))
@@ -1900,6 +1913,7 @@ final_results.to_csv(
 )
 
 print("\nSaved: results/part5_final_results.csv")
+
 
 import os
 
@@ -2042,12 +2056,12 @@ experiment_config = {
         "mutation_rate": 0.2,
         "tournament_size": 3,
         "random_state": 42,
-        "best_validation_macro_f1": float(best_xai_fitness) if "best_xai_fitness" in globals() else 0.9455072463768117
+        "best_validation_macro_f1": float(1 - best_xai_fitness) if "best_xai_fitness" in globals() else 0.9455072463768117
     },
     "emerging_class_adaptation": {
         "new_class": 6,
-        "update_records": 326,
-        "holdout_records": 141,
+        "update_records": int(len(adapt_train_df)),
+        "holdout_records": int(len(adapt_test_df)),
         "updated_classes": [1, 2, 3, 4, 5, 6]
     }
 }
