@@ -68,12 +68,18 @@ Emerging-class adaptation increased Class 6 recall from 0% to 68.53%.
 
 SHAP-based representations improved robustness under distribution shifts but introduced additional computational overhead.
 
-### Part 5 Source Code
+### Part 5: XAI-Based Retraining
 
-The original XAI retraining implementation is available in:
+The XAI retraining and emerging-class adaptation implementation is available in:
 
     part5_xai_retraining (1).py
 
-This implementation was exported from Google Colab and contains Colab-specific paths.
+Run the script from the project root:
 
-The final comparison script uses repository-relative paths and evaluates the saved models directly.
+    python "part5_xai_retraining (1).py"
+
+The script uses repository-relative paths and saves the XAI models, experiment configuration, and evaluation results in the models/ and results/ directories.
+
+The final comparison script evaluates the saved models directly:
+
+    python final_comparison/final_comparison.py
