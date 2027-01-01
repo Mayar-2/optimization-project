@@ -1,82 +1,142 @@
-# Gas Sensor Drift — Persons 1 and 2
+# Optimization and XAI for Classification under Distribution Shifts
 
-The raw dataset files (batch1.dat through batch10.dat) are included in the Dataset/ directory of this repository. No separate download is required.
+## Project Overview
 
-From the project root in VS Code (Windows PowerShell):
+This project investigates optimization algorithms and Explainable Artificial Intelligence (XAI) techniques for gas sensor classification under different distribution shifts.
+
+The project uses the Gas Sensor Array Drift Dataset and covers data preparation, feature selection, classifier optimization, model evaluation, SHAP-based explanations, XAI-based retraining, and emerging-class adaptation.
+
+The main objectives are to:
+- Prepare the dataset and simulate different distribution-shift scenarios.
+- Apply optimization algorithms for feature selection and hyperparameter tuning.
+- Compare classification models and optimization methods.
+- Use SHAP to generate feature-attribution representations.
+- Retrain classifiers using SHAP-based features.
+- Evaluate model performance across historical and shifted datasets.
+
+## Dataset
+
+The raw dataset files (`batch1.dat` through `batch10.dat`) are included in the `Dataset/` directory. No separate download is required.
+
+The dataset contains 128 sensor features and six gas classes. Class 6 is treated as an emerging class during the later adaptation stage.
+
+## Requirements and Setup
+
+Run the following commands from the project root using Windows PowerShell:
 
 ```powershell
 python -m venv .venv
+.venv\Scripts\python.exe -m pip install --upgrade pip
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+## How to Run the Project
+
+Run the scripts in the following order to reproduce the project workflow.
+
+### Part 1: Dataset Preparation
+
+Prepare the raw dataset, historical splits, and distribution-shift scenarios:
+
+```powershell
 .venv\Scripts\python.exe code/person1_dataset_preparation.py
+```
+
+### Part 2: Optimization-Based Feature Selection
+
+Run the feature-selection algorithms (GA, SA, and BPSO):
+
+```powershell
 .venv\Scripts\python.exe code/person2_feature_selection.py --budget 200 --runs 3
 ```
 
-Quick smoke run: use `--budget 20 --runs 1` instead (not final results). Default experiment uses 200 classifier fits per algorithm per seed, 3 seeds, plus one all-feature baseline. Runtime depends on hardware. All algorithms maximize macro-F1 minus 0.01 times selected fraction using the same fixed logistic regression and historical validation. GA retains elite without refitting; SA cools geometrically; BPSO uses sigmoid transfer. Winner is highest mean fitness, then best run of that algorithm. No final test scores are calculated. Report validation reuse as a limitation; Person 3 should evaluate untouched test only after tuning is complete.
+This step generates the selected feature datasets under `data/selected/` and experiment outputs under `results/person2/`.
 
-Outputs: results/person2/{runs.csv,masks.csv,comparison.csv,convergence.csv,convergence.png,selected_features.json}; data/selected/ contains selected columns and labels for each available split. Person 1 script is retained unchanged. Its scenario subsets overlap and are not independent; label resampling and covariate filtering do not prove pure shifts. Concept drift is simulated, not observed gas relabeling. Verify adaptation has records and all validation classes are represented. Review raw dataset license and attribution before committing data; do not commit private credentials. No real results are bundled.
+For a quick smoke test, use `--budget 20 --runs 1`. Smoke-test results should not be used as the final experimental results.
 
-## Part 6: Final Model Comparison
+### Part 3: Classification and Optimization
 
-The final evaluation compares four Logistic Regression configurations:
+Run the classifier comparison and optimization experiments:
 
-- Original: 47 selected sensor features before hyperparameter optimization.
-- Optimized: 47 selected features with GA-optimized hyperparameters.
-- XAI Retrained: 235 SHAP-based features.
-- XAI Optimized: 235 SHAP-based features with GA optimization.
+```powershell
+.venv\Scripts\python.exe optimization/model_comparison.py
+.venv\Scripts\python.exe optimization/ga_hyperparameter_optimization.py
+.venv\Scripts\python.exe optimization/gradient_methods_comparison.py
+.venv\Scripts\python.exe optimization/gradient_methods_tuning.py
+.venv\Scripts\python.exe optimization/metaheuristics_comparison.py
+.venv\Scripts\python.exe optimization/evaluate_optimized_model.py
+```
 
-### Evaluation Scenarios
+The experiments compare classification models, gradient-based optimization methods, and metaheuristic algorithms.
 
-- Historical Test
-- Covariate Shift
-- Label Shift
-- Concept Drift (15%, 30%, and 45%)
-- Emerging Class
+### Part 4: Explainable AI
 
-### Run the Final Evaluation
+Generate SHAP-based feature explanations and feature-importance outputs:
 
-From the project root:
+```powershell
+.venv\Scripts\python.exe explainable_ai/shap_analysis.py
+.venv\Scripts\python.exe explainable_ai/feature_importance.py
+```
 
-    python final_comparison/final_comparison.py
+### Part 5: XAI-Based Retraining and Emerging-Class Adaptation
 
-### Final Results
+Run the XAI retraining and adaptation implementation:
 
-All final evaluation outputs are available in:
+```powershell
+.venv\Scripts\python.exe "part5_xai_retraining (1).py"
+```
 
-    results/final_comparison/
+This script generates SHAP-based datasets, trains and optimizes XAI classifiers, and evaluates emerging-class adaptation. Models and experiment outputs are saved in the `models/` and `results/` directories.
 
-The directory contains:
+### Part 6: Final Model Comparison
 
-- model_comparison.csv
-- per_class_metrics.csv
-- hyperparameters.csv
-- computational_cost.csv
-- dataset_verification.csv
-- emerging_adaptation_comparison.csv
-- execution_metadata.json
-- accuracy_comparison.png
-- macro_f1_comparison.png
-- inference_cost.png
-- results_and_discussion.md
+Run the final comparison across the different evaluation scenarios:
 
-### Key Findings
+```powershell
+.venv\Scripts\python.exe final_comparison/final_comparison.py
+```
 
-The XAI Optimized model achieved the highest Macro F1-score across all six distribution-shift scenarios.
+The final comparison evaluates the Original, Optimized, XAI Retrained, and XAI Optimized models.
 
-GA feature selection reduced the original feature space from 128 to 47 features.
+## Results and Outputs
 
-Emerging-class adaptation increased Class 6 recall from 0% to 68.53%.
+Precomputed experiment results, evaluation metrics, and visualization plots are included in the `results/` directory.
 
-SHAP-based representations improved robustness under distribution shifts but introduced additional computational overhead.
+Important output directories include:
 
-### Part 5: XAI-Based Retraining
+- `results/person2/` — feature-selection results and convergence outputs.
+- `results/person3/` — classifier comparison and optimization results.
+- `results/part5/` and `results/` — XAI retraining, adaptation, and evaluation outputs.
+- `results/final_comparison/` — final model comparisons, per-class metrics, computational costs, hyperparameters, and plots.
 
-The XAI retraining and emerging-class adaptation implementation is available in:
+Trained models are stored in `models/`, while SHAP-based datasets are available in `xai_datasets/` and `explainable_ai/xai_datasets/`.
 
-    part5_xai_retraining (1).py
+## Key Findings
 
-Run the script from the project root:
+- Feature selection reduced the original feature space from 128 to 47 features.
+- The XAI Optimized model achieved the highest Macro F1-score among the four evaluated model configurations across the six distribution-shift scenarios.
+- Emerging-class adaptation enabled the updated classifier to recognize Class 6, achieving a recall of 68.53% on the emerging-class evaluation.
+- SHAP-based representations provided useful feature-attribution information, while introducing additional computational overhead.
+- The observed performance improvements should not be attributed to SHAP alone, since hyperparameter differences, particularly the regularization parameter C, also affect model performance.
 
-    python "part5_xai_retraining (1).py"
+## Experimental Limitations
+
+The distribution-shift scenarios are constructed from later dataset batches and may share records; they should not be considered independent datasets.
+
+Concept drift is simulated by modifying labels while keeping the feature rows unchanged. It therefore represents a controlled experiment rather than an observed change in gas-sensor behavior.
+
+The original classifier was trained without Class 6. Recognizing the emerging class requires labeled examples and an adaptation step.
+
+## Reproducibility Note
+
+The saved model files were created using different Scikit-learn versions. Loading serialized models across different library versions may cause compatibility warnings or unexpected behavior. For reproducibility, use consistent library versions when retraining and evaluating the models.
+
+## Project Report
+
+The final project report is available in:
+
+- `Final_Optimization_Project_Report.docx`
+- `Final_Optimization_Project_Report.pdf`
 
 The script uses repository-relative paths and saves the XAI models, experiment configuration, and evaluation results in the models/ and results/ directories.
 
