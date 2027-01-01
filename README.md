@@ -1,6 +1,6 @@
 # Gas Sensor Drift — Persons 1 and 2
 
-Raw data are not included in the supplied materials. Download the Gas Sensor Array Drift Dataset from https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset and extract batch1.dat through batch10.dat into Dataset/.
+The raw dataset files (batch1.dat through batch10.dat) are included in the Dataset/ directory of this repository. No separate download is required.
 
 From the project root in VS Code (Windows PowerShell):
 
