@@ -230,7 +230,7 @@ def train_stochastic_gradient_descent(
                 X_sample,
                 y_sample,
                 weights,
-                regularization / number_of_samples
+                regularization
             )
 
             # Update weights
