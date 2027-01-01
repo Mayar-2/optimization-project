@@ -137,9 +137,3 @@ The final project report is available in:
 
 - `Final_Optimization_Project_Report.docx`
 - `Final_Optimization_Project_Report.pdf`
-
-The script uses repository-relative paths and saves the XAI models, experiment configuration, and evaluation results in the models/ and results/ directories.
-
-The final comparison script evaluates the saved models directly:
-
-    python final_comparison/final_comparison.py
